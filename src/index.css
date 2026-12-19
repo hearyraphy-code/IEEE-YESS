@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #040908;
+  --color-obsidian: #071310;
+  --color-panel: #0a1b16;
+  --color-emerald-stone: #10b981;
+  --color-emerald-glow: #34d399;
+  --color-brass-antique: #d4af63;
+  --color-amber-alert: #f59e0b;
+  --color-crimson-alert: #f43f5e;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-serif-clock: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #040908;
+    color: #e8f1ee;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #040908;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-serif-clock {
+    font-family: var(--font-serif-clock);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Smoked jade & obsidian glass panels for crisp readability over moving clocks */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(9, 24, 20, 0.78) 0%,
+    rgba(5, 13, 11, 0.88) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(52, 211, 153, 0.14);
+  box-shadow: inset 0 1px 0 rgba(212, 175, 99, 0.08);
+}
+
+.glass-panel-strong {
+  background: linear-gradient(
+    160deg,
+    rgba(8, 22, 18, 0.94) 0%,
+    rgba(4, 10, 9, 0.97) 100%
+  );
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(212, 175, 99, 0.12),
+    0 24px 64px rgba(0, 0, 0, 0.6);
+}
+
+/* Ultra-subtle horological hairline grid (NOT generic blue cyberpunk grid) */
+.cosmic-grid {
+  background-image:
+    linear-gradient(to right, rgba(52, 211, 153, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 175, 99, 0.025) 1px, transparent 1px);
+  background-size: 84px 84px;
+}
+
+/* Hazard diagonal stripes for unavailable / locked cards */
+.hazard-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(245, 158, 11, 0.09),
+    rgba(245, 158, 11, 0.09) 10px,
+    rgba(8, 14, 12, 0.42) 10px,
+    rgba(8, 14, 12, 0.42) 20px
+  );
+}
+
+.emergency-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(244, 63, 94, 0.16),
+    rgba(244, 63, 94, 0.16) 10px,
+    rgba(20, 6, 12, 0.45) 10px,
+    rgba(20, 6, 12, 0.45) 20px
+  );
+}
+
+/* Glowing jewel text utilities */
+.text-glow-emerald {
+  text-shadow: 0 0 26px rgba(16, 185, 129, 0.45);
+}
+
+.text-glow-brass {
+  text-shadow: 0 0 22px rgba(212, 175, 99, 0.35);
+}
+
+@keyframes pulse-border {
+  0%, 100% {
+    border-color: rgba(244, 63, 94, 0.45);
+    box-shadow: 0 0 18px rgba(244, 63, 94, 0.18);
+  }
+  50% {
+    border-color: rgba(244, 63, 94, 0.92);
+    box-shadow: 0 0 32px rgba(244, 63, 94, 0.38);
+  }
+}
+
+.animate-emergency-border {
+  animation: pulse-border 2.2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Time-Stone Emerald → Antique Brass → Ivory jewel shimmer */
+.shimmer-text {
+  background: linear-gradient(90deg, #f1f5f3 0%, #34d399 30%, #e5c67f 65%, #f1f5f3 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 7s linear infinite;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #040908;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(52, 211, 153, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 99, 0.55);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Range input Time-Stone slider */
+input[type="range"].chrono-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.3), rgba(212, 175, 99, 0.55));
+  outline: none;
+}
+
+input[type="range"].chrono-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #34d399;
+  border: 2px solid #040908;
+  box-shadow: 0 0 14px rgba(52, 211, 153, 0.85);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].chrono-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Print layout for Digital Boarding Pass */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #boarding-pass-print,
+  #boarding-pass-print * {
+    visibility: visible;
+  }
+  #boarding-pass-print {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff !important;
+    color: #06080f !important;
+    padding: 24px !important;
+    border: 2px solid #0f172a !important;
+  }
+}
